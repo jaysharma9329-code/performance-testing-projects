@@ -6,6 +6,8 @@
       <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments">
         <collectionProp name="Arguments.arguments"/>
       </elementProp>
+      <boolProp name="TestPlan.functional_mode">false</boolProp>
+      <boolProp name="TestPlan.serialize_threadgroups">false</boolProp>
     </TestPlan>
     <hashTree>
       <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header manager">
@@ -29,7 +31,7 @@
         </collectionProp>
       </HeaderManager>
       <hashTree/>
-      <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+      <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
         <collectionProp name="Arguments.arguments">
           <elementProp name="BASE_URL_1" elementType="Argument">
             <stringProp name="Argument.name">BASE_URL_1</stringProp>
@@ -44,38 +46,38 @@
         </collectionProp>
       </Arguments>
       <hashTree/>
-      <ConfigTestElement guiclass="HttpDefaultsGui" testclass="ConfigTestElement" testname="HTTP Request Defaults">
+      <ConfigTestElement guiclass="HttpDefaultsGui" testclass="ConfigTestElement" testname="HTTP Request Defaults" enabled="true">
         <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
           <collectionProp name="Arguments.arguments"/>
         </elementProp>
         <stringProp name="HTTPSampler.implementation"></stringProp>
       </ConfigTestElement>
       <hashTree/>
-      <DNSCacheManager guiclass="DNSCachePanel" testclass="DNSCacheManager" testname="DNS Cache Manager">
+      <DNSCacheManager guiclass="DNSCachePanel" testclass="DNSCacheManager" testname="DNS Cache Manager" enabled="true">
         <collectionProp name="DNSCacheManager.servers"/>
         <collectionProp name="DNSCacheManager.hosts"/>
         <boolProp name="DNSCacheManager.clearEachIteration">true</boolProp>
         <boolProp name="DNSCacheManager.isCustomResolver">false</boolProp>
       </DNSCacheManager>
       <hashTree/>
-      <AuthManager guiclass="AuthPanel" testclass="AuthManager" testname="HTTP Authorization Manager">
+      <AuthManager guiclass="AuthPanel" testclass="AuthManager" testname="HTTP Authorization Manager" enabled="true">
         <collectionProp name="AuthManager.auth_list"/>
         <boolProp name="AuthManager.controlledByThreadGroup">false</boolProp>
       </AuthManager>
       <hashTree/>
-      <CookieManager guiclass="CookiePanel" testclass="CookieManager" testname="HTTP Cookie Manager">
+      <CookieManager guiclass="CookiePanel" testclass="CookieManager" testname="HTTP Cookie Manager" enabled="true">
         <collectionProp name="CookieManager.cookies"/>
         <boolProp name="CookieManager.clearEachIteration">true</boolProp>
         <boolProp name="CookieManager.controlledByThreadGroup">false</boolProp>
       </CookieManager>
       <hashTree/>
-      <CacheManager guiclass="CacheManagerGui" testclass="CacheManager" testname="HTTP Cache Manager">
+      <CacheManager guiclass="CacheManagerGui" testclass="CacheManager" testname="HTTP Cache Manager" enabled="true">
         <boolProp name="clearEachIteration">true</boolProp>
         <boolProp name="useExpires">false</boolProp>
         <boolProp name="CacheManager.controlledByThread">false</boolProp>
       </CacheManager>
       <hashTree/>
-      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Thread Group">
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Thread Group" enabled="true">
         <intProp name="ThreadGroup.num_threads">10</intProp>
         <intProp name="ThreadGroup.ramp_time">1</intProp>
         <longProp name="ThreadGroup.duration">0</longProp>
@@ -88,11 +90,11 @@
         </elementProp>
       </ThreadGroup>
       <hashTree>
-        <TransactionController guiclass="TransactionControllerGui" testclass="TransactionController" testname="Test">
+        <TransactionController guiclass="TransactionControllerGui" testclass="TransactionController" testname="Test" enabled="true">
           <boolProp name="TransactionController.includeTimers">false</boolProp>
         </TransactionController>
         <hashTree>
-          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://www.dialog.lk/fibre-request">
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://www.dialog.lk/fibre-request" enabled="true">
             <stringProp name="HTTPSampler.domain">${BASE_URL_1}</stringProp>
             <stringProp name="HTTPSampler.port">0</stringProp>
             <stringProp name="HTTPSampler.protocol">https</stringProp>
@@ -119,12 +121,12 @@
               </collectionProp>
             </HeaderManager>
             <hashTree/>
-            <ConstantTimer guiclass="ConstantTimerGui" testclass="ConstantTimer" testname="Constant Timer">
+            <ConstantTimer guiclass="ConstantTimerGui" testclass="ConstantTimer" testname="Constant Timer" enabled="true">
               <stringProp name="ConstantTimer.delay">0</stringProp>
             </ConstantTimer>
             <hashTree/>
           </hashTree>
-          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://www.dialog.lk/ipg/capcha/generate/fiber_monetization">
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://www.dialog.lk/ipg/capcha/generate/fiber_monetization" enabled="true">
             <stringProp name="HTTPSampler.domain">${BASE_URL_1}</stringProp>
             <stringProp name="HTTPSampler.port">0</stringProp>
             <stringProp name="HTTPSampler.protocol">https</stringProp>
@@ -138,7 +140,7 @@
             </elementProp>
           </HTTPSamplerProxy>
           <hashTree>
-            <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header manager">
+            <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header manager" enabled="true">
               <collectionProp name="HeaderManager.headers">
                 <elementProp name="X-Requested-With" elementType="Header">
                   <stringProp name="Header.name">X-Requested-With</stringProp>
@@ -152,7 +154,7 @@
             </HeaderManager>
             <hashTree/>
           </hashTree>
-          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://ag.dialog.lk/g/collect?v=2&amp;tid=G-WLMYFM1V52&amp;gtm=45he4ah0v877414792z86582950za200zb6582950&amp;_p=1729564831019&amp;gcd=13l3l3l2l1l1&amp;npa=1&amp;dma_cps=syphamo&amp;dma=1&amp;tag_exp=101686685~101823848~101836706&amp;cid=1942801981.1726491385&amp;ecid=1212734761&amp;ul=en-us&amp;sr=1366x768&amp;_fplc=0&amp;ir=1&amp;ur=&amp;uaa=x86&amp;uab=64&amp;uafvl=Chromium%3B130.0.6723.59%7CMicrosoft%2520Edge%3B130.0.2849.46%7CNot%253FA_Brand%3B99.0.0.0&amp;uamb=0&amp;uam=&amp;uap=Windows&amp;uapv=10.0.0&amp;uaw=0&amp;are=1&amp;frm=0&amp;pscdl=noapi&amp;_eu=EA&amp;sst.tft=1729564831019&amp;sst.ude=0&amp;_s=1&amp;sid=1729564832&amp;sct=7&amp;seg=0&amp;dl=https%3A%2F%2Fwww.dialog.lk%2Ffibre-request&amp;dt=Dialog%20Fibre%20%7C%20Dialog%20Axiata%20PLC&amp;en=page_view&amp;_ss=1&amp;ep.Client_ID_Event_Scope=1942801981.1726491385.&amp;up.Client_ID_User_Scope=1942801981.1726491385.&amp;tfd=2426&amp;richsstsse">
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://ag.dialog.lk/g/collect?v=2&amp;tid=G-WLMYFM1V52&amp;gtm=45he4ah0v877414792z86582950za200zb6582950&amp;_p=1729564831019&amp;gcd=13l3l3l2l1l1&amp;npa=1&amp;dma_cps=syphamo&amp;dma=1&amp;tag_exp=101686685~101823848~101836706&amp;cid=1942801981.1726491385&amp;ecid=1212734761&amp;ul=en-us&amp;sr=1366x768&amp;_fplc=0&amp;ir=1&amp;ur=&amp;uaa=x86&amp;uab=64&amp;uafvl=Chromium%3B130.0.6723.59%7CMicrosoft%2520Edge%3B130.0.2849.46%7CNot%253FA_Brand%3B99.0.0.0&amp;uamb=0&amp;uam=&amp;uap=Windows&amp;uapv=10.0.0&amp;uaw=0&amp;are=1&amp;frm=0&amp;pscdl=noapi&amp;_eu=EA&amp;sst.tft=1729564831019&amp;sst.ude=0&amp;_s=1&amp;sid=1729564832&amp;sct=7&amp;seg=0&amp;dl=https%3A%2F%2Fwww.dialog.lk%2Ffibre-request&amp;dt=Dialog%20Fibre%20%7C%20Dialog%20Axiata%20PLC&amp;en=page_view&amp;_ss=1&amp;ep.Client_ID_Event_Scope=1942801981.1726491385.&amp;up.Client_ID_User_Scope=1942801981.1726491385.&amp;tfd=2426&amp;richsstsse" enabled="true">
             <stringProp name="HTTPSampler.domain">${BASE_URL_2}</stringProp>
             <stringProp name="HTTPSampler.port">0</stringProp>
             <stringProp name="HTTPSampler.protocol">https</stringProp>
@@ -442,7 +444,7 @@
             </HeaderManager>
             <hashTree/>
           </hashTree>
-          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://www.dialog.lk/mobile-broadband">
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://www.dialog.lk/mobile-broadband" enabled="true">
             <stringProp name="HTTPSampler.domain">${BASE_URL_1}</stringProp>
             <stringProp name="HTTPSampler.port">0</stringProp>
             <stringProp name="HTTPSampler.protocol">https</stringProp>
@@ -469,12 +471,12 @@
               </collectionProp>
             </HeaderManager>
             <hashTree/>
-            <ConstantTimer guiclass="ConstantTimerGui" testclass="ConstantTimer" testname="Constant Timer">
+            <ConstantTimer guiclass="ConstantTimerGui" testclass="ConstantTimer" testname="Constant Timer" enabled="true">
               <stringProp name="ConstantTimer.delay">18687</stringProp>
             </ConstantTimer>
             <hashTree/>
           </hashTree>
-          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://ag.dialog.lk/g/collect?v=2&amp;tid=G-WLMYFM1V52&amp;gtm=45he4ah0v877414792za200zb6582950&amp;_p=1729564831019&amp;gcd=13l3l3l2l1l1&amp;npa=1&amp;dma_cps=syphamo&amp;dma=1&amp;tag_exp=101686685~101823848~101836706&amp;cid=1942801981.1726491385&amp;ecid=1212734761&amp;ul=en-us&amp;sr=1366x768&amp;ir=1&amp;ur=&amp;uaa=x86&amp;uab=64&amp;uafvl=Chromium%3B130.0.6723.59%7CMicrosoft%2520Edge%3B130.0.2849.46%7CNot%253FA_Brand%3B99.0.0.0&amp;uamb=0&amp;uam=&amp;uap=Windows&amp;uapv=10.0.0&amp;uaw=0&amp;are=1&amp;frm=0&amp;pscdl=noapi&amp;_eu=EA&amp;sst.tft=1729564831019&amp;sst.ude=0&amp;_s=2&amp;sid=1729564832&amp;sct=7&amp;seg=1&amp;dl=https%3A%2F%2Fwww.dialog.lk%2Ffibre-request&amp;dt=Dialog%20Fibre%20%7C%20Dialog%20Axiata%20PLC&amp;en=user_engagement&amp;_et=19812&amp;tfd=22243">
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://ag.dialog.lk/g/collect?v=2&amp;tid=G-WLMYFM1V52&amp;gtm=45he4ah0v877414792za200zb6582950&amp;_p=1729564831019&amp;gcd=13l3l3l2l1l1&amp;npa=1&amp;dma_cps=syphamo&amp;dma=1&amp;tag_exp=101686685~101823848~101836706&amp;cid=1942801981.1726491385&amp;ecid=1212734761&amp;ul=en-us&amp;sr=1366x768&amp;ir=1&amp;ur=&amp;uaa=x86&amp;uab=64&amp;uafvl=Chromium%3B130.0.6723.59%7CMicrosoft%2520Edge%3B130.0.2849.46%7CNot%253FA_Brand%3B99.0.0.0&amp;uamb=0&amp;uam=&amp;uap=Windows&amp;uapv=10.0.0&amp;uaw=0&amp;are=1&amp;frm=0&amp;pscdl=noapi&amp;_eu=EA&amp;sst.tft=1729564831019&amp;sst.ude=0&amp;_s=2&amp;sid=1729564832&amp;sct=7&amp;seg=1&amp;dl=https%3A%2F%2Fwww.dialog.lk%2Ffibre-request&amp;dt=Dialog%20Fibre%20%7C%20Dialog%20Axiata%20PLC&amp;en=user_engagement&amp;_et=19812&amp;tfd=22243" enabled="true">
             <stringProp name="HTTPSampler.domain">${BASE_URL_2}</stringProp>
             <stringProp name="HTTPSampler.port">0</stringProp>
             <stringProp name="HTTPSampler.protocol">https</stringProp>
@@ -740,7 +742,7 @@
             </HeaderManager>
             <hashTree/>
           </hashTree>
-          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://www.dialog.lk/themes/custom/dialog_theme/js/hbb/add-on-groups.js?v=1">
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://www.dialog.lk/themes/custom/dialog_theme/js/hbb/add-on-groups.js?v=1" enabled="true">
             <stringProp name="HTTPSampler.domain">${BASE_URL_1}</stringProp>
             <stringProp name="HTTPSampler.port">0</stringProp>
             <stringProp name="HTTPSampler.protocol">https</stringProp>
@@ -776,7 +778,7 @@
             </HeaderManager>
             <hashTree/>
           </hashTree>
-          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://ag.dialog.lk/g/collect?v=2&amp;tid=G-WLMYFM1V52&amp;gtm=45he4ah0v877414792z86582950za200zb6582950&amp;_p=1729564852110&amp;gcd=13l3l3l2l1l1&amp;npa=1&amp;dma_cps=syphamo&amp;dma=1&amp;tag_exp=101686685~101823847~101836706&amp;cid=1942801981.1726491385&amp;ecid=1212734761&amp;ul=en-us&amp;sr=1366x768&amp;ir=1&amp;ur=&amp;uaa=x86&amp;uab=64&amp;uafvl=Chromium%3B130.0.6723.59%7CMicrosoft%2520Edge%3B130.0.2849.46%7CNot%253FA_Brand%3B99.0.0.0&amp;uamb=0&amp;uam=&amp;uap=Windows&amp;uapv=10.0.0&amp;uaw=0&amp;are=1&amp;frm=0&amp;pscdl=noapi&amp;_eu=EA&amp;sst.tft=1729564852110&amp;sst.ude=0&amp;_s=1&amp;sid=1729564832&amp;sct=7&amp;seg=1&amp;dl=https%3A%2F%2Fwww.dialog.lk%2Fmobile-broadband&amp;dr=https%3A%2F%2Fwww.dialog.lk%2Ffibre-request&amp;dt=Mobile%20Broadband%20%7C%20Best%20Mobile%20Broadband%20In%20Sri%20Lanka%20%7C%20Dialog%20Axiata%20PLC&amp;en=page_view&amp;ep.Client_ID_Event_Scope=1942801981.1726491385.&amp;_et=7&amp;up.Client_ID_User_Scope=1942801981.1726491385.&amp;tfd=2926&amp;richsstsse">
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://ag.dialog.lk/g/collect?v=2&amp;tid=G-WLMYFM1V52&amp;gtm=45he4ah0v877414792z86582950za200zb6582950&amp;_p=1729564852110&amp;gcd=13l3l3l2l1l1&amp;npa=1&amp;dma_cps=syphamo&amp;dma=1&amp;tag_exp=101686685~101823847~101836706&amp;cid=1942801981.1726491385&amp;ecid=1212734761&amp;ul=en-us&amp;sr=1366x768&amp;ir=1&amp;ur=&amp;uaa=x86&amp;uab=64&amp;uafvl=Chromium%3B130.0.6723.59%7CMicrosoft%2520Edge%3B130.0.2849.46%7CNot%253FA_Brand%3B99.0.0.0&amp;uamb=0&amp;uam=&amp;uap=Windows&amp;uapv=10.0.0&amp;uaw=0&amp;are=1&amp;frm=0&amp;pscdl=noapi&amp;_eu=EA&amp;sst.tft=1729564852110&amp;sst.ude=0&amp;_s=1&amp;sid=1729564832&amp;sct=7&amp;seg=1&amp;dl=https%3A%2F%2Fwww.dialog.lk%2Fmobile-broadband&amp;dr=https%3A%2F%2Fwww.dialog.lk%2Ffibre-request&amp;dt=Mobile%20Broadband%20%7C%20Best%20Mobile%20Broadband%20In%20Sri%20Lanka%20%7C%20Dialog%20Axiata%20PLC&amp;en=page_view&amp;ep.Client_ID_Event_Scope=1942801981.1726491385.&amp;_et=7&amp;up.Client_ID_User_Scope=1942801981.1726491385.&amp;tfd=2926&amp;richsstsse" enabled="true">
             <stringProp name="HTTPSampler.domain">${BASE_URL_2}</stringProp>
             <stringProp name="HTTPSampler.port">0</stringProp>
             <stringProp name="HTTPSampler.protocol">https</stringProp>
@@ -1066,7 +1068,7 @@
             </HeaderManager>
             <hashTree/>
           </hashTree>
-          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://www.dialog.lk/data-addon-package-details/mbb/prepaid">
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://www.dialog.lk/data-addon-package-details/mbb/prepaid" enabled="true">
             <stringProp name="HTTPSampler.domain">${BASE_URL_1}</stringProp>
             <stringProp name="HTTPSampler.port">0</stringProp>
             <stringProp name="HTTPSampler.protocol">https</stringProp>
@@ -1357,7 +1359,7 @@
             </HeaderManager>
             <hashTree/>
           </hashTree>
-          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://ag.dialog.lk/g/collect?v=2&amp;tid=G-WLMYFM1V52&amp;gtm=45he4ah0v877414792z86582950za200zb6582950&amp;_p=1729564860767&amp;gcd=13l3l3l2l1l1&amp;npa=1&amp;dma_cps=syphamo&amp;dma=1&amp;tag_exp=101686685~101823847~101836706&amp;cid=1942801981.1726491385&amp;ecid=1212734761&amp;ul=en-us&amp;sr=1366x768&amp;ir=1&amp;ur=&amp;uaa=x86&amp;uab=64&amp;uafvl=Chromium%3B130.0.6723.59%7CMicrosoft%2520Edge%3B130.0.2849.46%7CNot%253FA_Brand%3B99.0.0.0&amp;uamb=0&amp;uam=&amp;uap=Windows&amp;uapv=10.0.0&amp;uaw=0&amp;are=1&amp;frm=0&amp;pscdl=noapi&amp;_eu=EA&amp;sst.tft=1729564860767&amp;sst.ude=0&amp;_s=1&amp;sid=1729564832&amp;sct=7&amp;seg=1&amp;dl=https%3A%2F%2Fwww.dialog.lk%2Fmobile-broadband%2Fprepaid%2Fplan&amp;dr=https%3A%2F%2Fwww.dialog.lk%2Fmobile-broadband&amp;dt=Mobile%20Broadband%20Prepaid%20Packages%20%7C%20Dialog%20Axiata%20PLC&amp;en=page_view&amp;ep.Client_ID_Event_Scope=1942801981.1726491385.&amp;_et=2&amp;up.Client_ID_User_Scope=1942801981.1726491385.&amp;tfd=2408&amp;richsstsse">
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://ag.dialog.lk/g/collect?v=2&amp;tid=G-WLMYFM1V52&amp;gtm=45he4ah0v877414792z86582950za200zb6582950&amp;_p=1729564860767&amp;gcd=13l3l3l2l1l1&amp;npa=1&amp;dma_cps=syphamo&amp;dma=1&amp;tag_exp=101686685~101823847~101836706&amp;cid=1942801981.1726491385&amp;ecid=1212734761&amp;ul=en-us&amp;sr=1366x768&amp;ir=1&amp;ur=&amp;uaa=x86&amp;uab=64&amp;uafvl=Chromium%3B130.0.6723.59%7CMicrosoft%2520Edge%3B130.0.2849.46%7CNot%253FA_Brand%3B99.0.0.0&amp;uamb=0&amp;uam=&amp;uap=Windows&amp;uapv=10.0.0&amp;uaw=0&amp;are=1&amp;frm=0&amp;pscdl=noapi&amp;_eu=EA&amp;sst.tft=1729564860767&amp;sst.ude=0&amp;_s=1&amp;sid=1729564832&amp;sct=7&amp;seg=1&amp;dl=https%3A%2F%2Fwww.dialog.lk%2Fmobile-broadband%2Fprepaid%2Fplan&amp;dr=https%3A%2F%2Fwww.dialog.lk%2Fmobile-broadband&amp;dt=Mobile%20Broadband%20Prepaid%20Packages%20%7C%20Dialog%20Axiata%20PLC&amp;en=page_view&amp;ep.Client_ID_Event_Scope=1942801981.1726491385.&amp;_et=2&amp;up.Client_ID_User_Scope=1942801981.1726491385.&amp;tfd=2408&amp;richsstsse" enabled="true">
             <stringProp name="HTTPSampler.domain">${BASE_URL_2}</stringProp>
             <stringProp name="HTTPSampler.port">0</stringProp>
             <stringProp name="HTTPSampler.protocol">https</stringProp>
@@ -1647,7 +1649,7 @@
             </HeaderManager>
             <hashTree/>
           </hashTree>
-          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://www.dialog.lk/home-broadband">
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://www.dialog.lk/home-broadband" enabled="true">
             <stringProp name="HTTPSampler.domain">${BASE_URL_1}</stringProp>
             <stringProp name="HTTPSampler.port">0</stringProp>
             <stringProp name="HTTPSampler.protocol">https</stringProp>
@@ -1679,7 +1681,7 @@
             </ConstantTimer>
             <hashTree/>
           </hashTree>
-          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://ag.dialog.lk/g/collect?v=2&amp;tid=G-WLMYFM1V52&amp;gtm=45he4ah0v877414792za200zb6582950&amp;_p=1729564860767&amp;gcd=13l3l3l2l1l1&amp;npa=1&amp;dma_cps=syphamo&amp;dma=1&amp;tag_exp=101686685~101823847~101836706&amp;cid=1942801981.1726491385&amp;ecid=1212734761&amp;ul=en-us&amp;sr=1366x768&amp;ir=1&amp;ur=&amp;uaa=x86&amp;uab=64&amp;uafvl=Chromium%3B130.0.6723.59%7CMicrosoft%2520Edge%3B130.0.2849.46%7CNot%253FA_Brand%3B99.0.0.0&amp;uamb=0&amp;uam=&amp;uap=Windows&amp;uapv=10.0.0&amp;uaw=0&amp;are=1&amp;frm=0&amp;pscdl=noapi&amp;_eu=EA&amp;sst.tft=1729564860767&amp;sst.ude=0&amp;_s=2&amp;sid=1729564832&amp;sct=7&amp;seg=1&amp;dl=https%3A%2F%2Fwww.dialog.lk%2Fmobile-broadband%2Fprepaid%2Fplan&amp;dr=https%3A%2F%2Fwww.dialog.lk%2Fmobile-broadband&amp;dt=Mobile%20Broadband%20Prepaid%20Packages%20%7C%20Dialog%20Axiata%20PLC&amp;en=user_engagement&amp;_et=7941&amp;tfd=9602">
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://ag.dialog.lk/g/collect?v=2&amp;tid=G-WLMYFM1V52&amp;gtm=45he4ah0v877414792za200zb6582950&amp;_p=1729564860767&amp;gcd=13l3l3l2l1l1&amp;npa=1&amp;dma_cps=syphamo&amp;dma=1&amp;tag_exp=101686685~101823847~101836706&amp;cid=1942801981.1726491385&amp;ecid=1212734761&amp;ul=en-us&amp;sr=1366x768&amp;ir=1&amp;ur=&amp;uaa=x86&amp;uab=64&amp;uafvl=Chromium%3B130.0.6723.59%7CMicrosoft%2520Edge%3B130.0.2849.46%7CNot%253FA_Brand%3B99.0.0.0&amp;uamb=0&amp;uam=&amp;uap=Windows&amp;uapv=10.0.0&amp;uaw=0&amp;are=1&amp;frm=0&amp;pscdl=noapi&amp;_eu=EA&amp;sst.tft=1729564860767&amp;sst.ude=0&amp;_s=2&amp;sid=1729564832&amp;sct=7&amp;seg=1&amp;dl=https%3A%2F%2Fwww.dialog.lk%2Fmobile-broadband%2Fprepaid%2Fplan&amp;dr=https%3A%2F%2Fwww.dialog.lk%2Fmobile-broadband&amp;dt=Mobile%20Broadband%20Prepaid%20Packages%20%7C%20Dialog%20Axiata%20PLC&amp;en=user_engagement&amp;_et=7941&amp;tfd=9602" enabled="true">
             <stringProp name="HTTPSampler.domain">${BASE_URL_2}</stringProp>
             <stringProp name="HTTPSampler.port">0</stringProp>
             <stringProp name="HTTPSampler.protocol">https</stringProp>
@@ -2228,7 +2230,7 @@
             </HeaderManager>
             <hashTree/>
           </hashTree>
-          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://www.dialog.lk/themes/custom/dialog_theme/js/perfect-scrollbar.js?v=1">
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://www.dialog.lk/themes/custom/dialog_theme/js/perfect-scrollbar.js?v=1" enabled="true">
             <stringProp name="HTTPSampler.domain">${BASE_URL_1}</stringProp>
             <stringProp name="HTTPSampler.port">0</stringProp>
             <stringProp name="HTTPSampler.protocol">https</stringProp>
@@ -2299,7 +2301,7 @@
             </HeaderManager>
             <hashTree/>
           </hashTree>
-          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://www.dialog.lk/themes/custom/dialog_theme/js/hbb/add-on-groups.js?v=1">
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://www.dialog.lk/themes/custom/dialog_theme/js/hbb/add-on-groups.js?v=1" enabled="true">
             <stringProp name="HTTPSampler.domain">${BASE_URL_1}</stringProp>
             <stringProp name="HTTPSampler.port">0</stringProp>
             <stringProp name="HTTPSampler.protocol">https</stringProp>
@@ -2335,7 +2337,7 @@
             </HeaderManager>
             <hashTree/>
           </hashTree>
-          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://www.dialog.lk/hbb-package?id=6554a9d03f6b7c36544f6a76">
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://www.dialog.lk/hbb-package?id=6554a9d03f6b7c36544f6a76" enabled="true">
             <stringProp name="HTTPSampler.domain">${BASE_URL_1}</stringProp>
             <stringProp name="HTTPSampler.port">0</stringProp>
             <stringProp name="HTTPSampler.protocol">https</stringProp>
@@ -2375,7 +2377,7 @@
             </ConstantTimer>
             <hashTree/>
           </hashTree>
-          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://ag.dialog.lk/g/collect?v=2&amp;tid=G-WLMYFM1V52&amp;gtm=45he4ah0v877414792za200zb6582950&amp;_p=1729564869589&amp;gcd=13l3l3l2l1l1&amp;npa=1&amp;dma_cps=syphamo&amp;dma=1&amp;tag_exp=101686685~101823847~101836706&amp;cid=1942801981.1726491385&amp;ecid=1212734761&amp;ul=en-us&amp;sr=1366x768&amp;ir=1&amp;ur=&amp;uaa=x86&amp;uab=64&amp;uafvl=Chromium%3B130.0.6723.59%7CMicrosoft%2520Edge%3B130.0.2849.46%7CNot%253FA_Brand%3B99.0.0.0&amp;uamb=0&amp;uam=&amp;uap=Windows&amp;uapv=10.0.0&amp;uaw=0&amp;are=1&amp;frm=0&amp;pscdl=noapi&amp;_eu=EA&amp;sst.tft=1729564869589&amp;sst.ude=0&amp;_s=2&amp;sid=1729564832&amp;sct=7&amp;seg=1&amp;dl=https%3A%2F%2Fwww.dialog.lk%2Fhome-broadband&amp;dr=https%3A%2F%2Fwww.dialog.lk%2Fmobile-broadband%2Fprepaid%2Fplan&amp;dt=Home%20Broadband%20%7C%20Best%20Home%20Broadband%20In%20Sri%20Lanka%20%7C%20Dialog%20Axiata%20PLC&amp;en=user_engagement&amp;_et=12090&amp;tfd=14937">
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://ag.dialog.lk/g/collect?v=2&amp;tid=G-WLMYFM1V52&amp;gtm=45he4ah0v877414792za200zb6582950&amp;_p=1729564869589&amp;gcd=13l3l3l2l1l1&amp;npa=1&amp;dma_cps=syphamo&amp;dma=1&amp;tag_exp=101686685~101823847~101836706&amp;cid=1942801981.1726491385&amp;ecid=1212734761&amp;ul=en-us&amp;sr=1366x768&amp;ir=1&amp;ur=&amp;uaa=x86&amp;uab=64&amp;uafvl=Chromium%3B130.0.6723.59%7CMicrosoft%2520Edge%3B130.0.2849.46%7CNot%253FA_Brand%3B99.0.0.0&amp;uamb=0&amp;uam=&amp;uap=Windows&amp;uapv=10.0.0&amp;uaw=0&amp;are=1&amp;frm=0&amp;pscdl=noapi&amp;_eu=EA&amp;sst.tft=1729564869589&amp;sst.ude=0&amp;_s=2&amp;sid=1729564832&amp;sct=7&amp;seg=1&amp;dl=https%3A%2F%2Fwww.dialog.lk%2Fhome-broadband&amp;dr=https%3A%2F%2Fwww.dialog.lk%2Fmobile-broadband%2Fprepaid%2Fplan&amp;dt=Home%20Broadband%20%7C%20Best%20Home%20Broadband%20In%20Sri%20Lanka%20%7C%20Dialog%20Axiata%20PLC&amp;en=user_engagement&amp;_et=12090&amp;tfd=14937" enabled="true">
             <stringProp name="HTTPSampler.domain">${BASE_URL_2}</stringProp>
             <stringProp name="HTTPSampler.port">0</stringProp>
             <stringProp name="HTTPSampler.protocol">https</stringProp>
@@ -2647,7 +2649,7 @@
             </HeaderManager>
             <hashTree/>
           </hashTree>
-          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://ag.dialog.lk/g/collect?v=2&amp;tid=G-WLMYFM1V52&amp;gtm=45he4ah0v877414792z86582950za200zb6582950&amp;_p=1729564882758&amp;gcd=13l3l3l2l1l1&amp;npa=1&amp;dma_cps=syphamo&amp;dma=1&amp;tag_exp=101686685~101823847~101836706&amp;cid=1942801981.1726491385&amp;ecid=1212734761&amp;ul=en-us&amp;sr=1366x768&amp;ir=1&amp;ur=&amp;uaa=x86&amp;uab=64&amp;uafvl=Chromium%3B130.0.6723.59%7CMicrosoft%2520Edge%3B130.0.2849.46%7CNot%253FA_Brand%3B99.0.0.0&amp;uamb=0&amp;uam=&amp;uap=Windows&amp;uapv=10.0.0&amp;uaw=0&amp;are=1&amp;frm=0&amp;pscdl=noapi&amp;_eu=EA&amp;sst.tft=1729564882758&amp;sst.ude=0&amp;_s=1&amp;sid=1729564832&amp;sct=7&amp;seg=1&amp;dl=https%3A%2F%2Fwww.dialog.lk%2Fhbb-package%3Fid%3D6554a9d03f6b7c36544f6a76&amp;dr=https%3A%2F%2Fwww.dialog.lk%2Fhome-broadband&amp;dt=Home%20Wi-Fi%2080GB%20%7C%20WiFi%20Postpaid%20Package%20%7C%20Dialog%20Axiata%20PLC&amp;en=page_view&amp;ep.Client_ID_Event_Scope=1942801981.1726491385.&amp;_et=2&amp;up.Client_ID_User_Scope=1942801981.1726491385.&amp;tfd=2120&amp;richsstsse">
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="https://ag.dialog.lk/g/collect?v=2&amp;tid=G-WLMYFM1V52&amp;gtm=45he4ah0v877414792z86582950za200zb6582950&amp;_p=1729564882758&amp;gcd=13l3l3l2l1l1&amp;npa=1&amp;dma_cps=syphamo&amp;dma=1&amp;tag_exp=101686685~101823847~101836706&amp;cid=1942801981.1726491385&amp;ecid=1212734761&amp;ul=en-us&amp;sr=1366x768&amp;ir=1&amp;ur=&amp;uaa=x86&amp;uab=64&amp;uafvl=Chromium%3B130.0.6723.59%7CMicrosoft%2520Edge%3B130.0.2849.46%7CNot%253FA_Brand%3B99.0.0.0&amp;uamb=0&amp;uam=&amp;uap=Windows&amp;uapv=10.0.0&amp;uaw=0&amp;are=1&amp;frm=0&amp;pscdl=noapi&amp;_eu=EA&amp;sst.tft=1729564882758&amp;sst.ude=0&amp;_s=1&amp;sid=1729564832&amp;sct=7&amp;seg=1&amp;dl=https%3A%2F%2Fwww.dialog.lk%2Fhbb-package%3Fid%3D6554a9d03f6b7c36544f6a76&amp;dr=https%3A%2F%2Fwww.dialog.lk%2Fhome-broadband&amp;dt=Home%20Wi-Fi%2080GB%20%7C%20WiFi%20Postpaid%20Package%20%7C%20Dialog%20Axiata%20PLC&amp;en=page_view&amp;ep.Client_ID_Event_Scope=1942801981.1726491385.&amp;_et=2&amp;up.Client_ID_User_Scope=1942801981.1726491385.&amp;tfd=2120&amp;richsstsse" enabled="true">
             <stringProp name="HTTPSampler.domain">${BASE_URL_2}</stringProp>
             <stringProp name="HTTPSampler.port">0</stringProp>
             <stringProp name="HTTPSampler.protocol">https</stringProp>
@@ -2938,7 +2940,7 @@
             <hashTree/>
           </hashTree>
         </hashTree>
-        <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree">
+        <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree" enabled="true">
           <boolProp name="ResultCollector.error_logging">false</boolProp>
           <objProp>
             <name>saveConfig</name>
@@ -2975,7 +2977,7 @@
           <stringProp name="filename"></stringProp>
         </ResultCollector>
         <hashTree/>
-        <ResultCollector guiclass="GraphVisualizer" testclass="ResultCollector" testname="Graph Results">
+        <ResultCollector guiclass="GraphVisualizer" testclass="ResultCollector" testname="Graph Results" enabled="true">
           <boolProp name="ResultCollector.error_logging">false</boolProp>
           <objProp>
             <name>saveConfig</name>
